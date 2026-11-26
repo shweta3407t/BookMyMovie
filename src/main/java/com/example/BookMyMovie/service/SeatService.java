@@ -1,8 +1,9 @@
 package com.example.BookMyMovie.service;
 
- import com.example.BookMyMovie.repository.MovieRepository;
+import com.example.BookMyMovie.repository.MovieRepository;
 import com.example.BookMyMovie.repository.SeatRepository;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,11 +25,12 @@ public class SeatService {
     public SeatRepository seatRepository;
 
     // display seats and store in database
-    public Seat[][] displayStoreSeat() {
+    public Seat[][] displayAndStoreSeat(LocalDateTime movieDateTime) {
 
         int rows = 12;
         int columns = 15;
         Seat[][] seatArray = new Seat[rows][columns];
+        SeatStatus status;
 
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < columns; j++) {
@@ -39,17 +41,23 @@ public class SeatService {
                     price += 400;
                 }
 
-                SeatStatus  status = seatStatus.AVAILABLE;
+                LocalDateTime currentDateTime = LocalDateTime.now();
 
-                seatArray[i][j] = new Seat(seatNumber, seatType, price, status );
+                if (currentDateTime.isAfter(movieDateTime)) {
+                    seatStatus = seatStatus.LOCKED;
+                }
+                status = seatStatus.AVAILABLE;
+
+                seatArray[i][j] = new Seat(seatNumber, seatType, price, status);
 
             }
         }
 
+        //
         for (Seat[] seats : seatArray) {
             for (Seat seat : seats) {
-                
-                seatRepository.save( seat);
+
+                seatRepository.save(seat);
             }
 
         }
@@ -58,22 +66,32 @@ public class SeatService {
 
     }
 
-    //book seat
-    public void bookSeat(String seatNumber) {
-        //get data of this seat
-        //status update 
+    // book seat
+    public void bookSeat(String seatNumber, LocalDateTime movieDateTime) {
+        // get data of this seat
+        // status update
 
         Seat seatInfo = seatRepository.getElementBySeatNumber(seatNumber);
-         seatInfo.setSeatStatus( SeatStatus.BOOKED);
+        if (seatInfo.getSeatStatus() == SeatStatus.AVAILABLE) {
+            seatInfo.setSeatStatus(SeatStatus.BOOKED);
 
-
-        
-
-        
+        }
 
     }
 
-    //payment 
+    // cancel seat
+    public void cancelSeat(String seatNumber, LocalDateTime movieDateTime) {
+        // get data of this seat
+        // status update
 
+        Seat seatInfo = seatRepository.getElementBySeatNumber(seatNumber);
+        if (seatInfo.getSeatStatus() == SeatStatus.BOOKED) {
+            seatInfo.setSeatStatus(SeatStatus.AVAILABLE);
+
+        }
+
+    }
+
+    // payment
 
 }

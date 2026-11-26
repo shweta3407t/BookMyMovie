@@ -3,6 +3,7 @@ package com.example.BookMyMovie.service;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -27,13 +28,14 @@ public class MovieService {
     public MovieRepository movieRepository;
 
     /// add movie
-    public void addMovie(String movieName, MultipartFile poster,  String language) throws IOException {
+    public void addMovie(String movieName, MultipartFile poster,  String language , LocalDateTime time ) throws IOException {
 
         Movie movie = new Movie();
         movie.setName(movieName);
        
         movie.setLanguage(language);
-        movie.setReleaseData( LocalDate.now());
+        movie.setMovieDataTime( time);
+        
 
         // unique file name
         String uniquePosterFileName = UUID.randomUUID() + "-thumbnail-" + poster.getOriginalFilename();
@@ -69,6 +71,74 @@ public class MovieService {
 
     }
 
+    //
+    
+     /// update movie
+    public void updateMovie( Long id ,String newMovieName, MultipartFile newPoster,  String newLanguage , LocalDateTime newTime ) throws IOException {
+
+        Movie movie =  movieRepository.findById( id).orElseThrow( () ->  new RuntimeException("movied does not exist "));
+
+        movie.setName( newMovieName);
+       
+        movie.setLanguage(newLanguage);
+        movie.setMovieDataTime( newTime);
+        
+
+        //poster
+        // unique file name
+        String uniquePosterFileName = UUID.randomUUID() + "-thumbnail-" + poster.getOriginalFilename();
+
+        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+
+        try {
+            // compress image byte
+            Thumbnails.of(poster.getInputStream())
+                    .scale(1.0)
+                    .outputQuality(0.75)
+                    .toOutputStream(outputStream);
+        } catch (Exception e) {
+            
+        }
+
+        /// convert byte[] into multipart
+        MultipartFile compressedThumbnailFile = new CustomMultipartFile(
+
+                outputStream.toByteArray(),
+                "file",
+                poster.getOriginalFilename(),
+                poster.getContentType());
+
+        // minio store 
+        //TODO:access key me gadbad h
+        String posterThumbnailUrl = s3StorageService.uploadFile(compressedThumbnailFile, uniquePosterFileName);
+
+       
+        movie.setPosterThumbnailUrl(  posterThumbnailUrl);
+
+
+  // store in db
+        movieRepository.save(movie);
+
+    }
+
+
+//delete movie
+    public String  deleteMovie(Long movieId){
+        Boolean isExist = movieRepository.existsById(movieId);
+        if(isExist){
+        movieRepository.deleteById(movieId);
+
+
+        return "movie deleted successfully";
+
+        }
+
+        return "movie does not exist";
+
+    }
+ 
+
+    //displey movie
     public DisplayMovieResponseDTO displayMovieInfo() {
 
         DisplayMovieResponseDTO response = new DisplayMovieResponseDTO();
@@ -76,14 +146,14 @@ public class MovieService {
         List<Movie> movieList = movieRepository.findAll();
 
         for (Movie movie : movieList) {
+            response.setId(movie.getId());
             response.setName(movie.getName());
             response.setPosterThumbnailUrl(movie.getPosterThumbnailUrl());
             response.setName(movie.getName());
-            response.setReleaseData(movie.getReleaseData());
+            response.setMovieDateTime(movie.getMovieDataTime());
         }
 
         return response;
-
     }
 
 }

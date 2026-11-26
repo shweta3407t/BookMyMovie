@@ -11,6 +11,9 @@ import software.amazon.awssdk.core.ResponseBytes;
 import software.amazon.awssdk.core.exception.SdkClientException;
 import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.model.DeleteMarkerReplication;
+import software.amazon.awssdk.services.s3.model.DeleteObjectRequest;
+import software.amazon.awssdk.services.s3.model.DeleteObjectResponse;
 import software.amazon.awssdk.services.s3.model.EncryptionTypeMismatchException;
 import software.amazon.awssdk.services.s3.model.GetObjectAclRequest;
 import software.amazon.awssdk.services.s3.model.GetObjectAclResponse;
@@ -39,6 +42,7 @@ public class S3StorageService {
       this.endpoint = endpoint;
    }
 
+   //upload poster
    public String uploadFile(MultipartFile file, String uniqueOriginalFileName)
          throws InvalidRequestException, InvalidWriteOffsetException, TooManyPartsException,
          EncryptionTypeMismatchException, S3Exception, AwsServiceException, SdkClientException, IOException {
@@ -63,5 +67,18 @@ public class S3StorageService {
 
       return s3Client.getObjectAsBytes(getObjectRequest);
    }
+
+
+   //delete poster
+    public  DeleteObjectResponse deleteMoviePoster(String key) {
+       DeleteObjectRequest  deleteObjectRequest = DeleteObjectRequest.builder()
+            .bucket(bucketName)
+            .key(key)
+            .build();
+
+      return s3Client.deleteObject(deleteObjectRequest);
+   }
+
+
 
 }

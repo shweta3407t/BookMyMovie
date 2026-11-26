@@ -13,6 +13,7 @@ import software.amazon.awssdk.core.ResponseBytes;
 import software.amazon.awssdk.services.s3.model.GetObjectResponse;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ByteArrayResource;
@@ -44,12 +45,26 @@ public class MovieController {
     public ResponseEntity<String> addMovie(@RequestParam("movieName") String movieName,
             @ModelAttribute("poster") MultipartFile poster,
             @RequestParam("price") Long price,
-            @RequestParam("language") String language) throws IOException {
+            @RequestParam("language") String language , 
+            @RequestParam("time")  LocalDateTime time
+        ) throws IOException {
 
                 System.out.println("sssssssssssssssssssssssss");
-        movieService.addMovie(movieName, poster,language);
+        movieService.addMovie(movieName, poster,language , time);
         return ResponseEntity.ok("Movie added successfully");
     }
+
+
+    //delete movie
+    @PostMapping ("/delete")
+    // ( value = "/add", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<String> deleteMovie(@RequestParam("movieId")  Long movieId ) throws IOException {
+
+        String isDeleted = movieService.deleteMovie(movieId);
+        return ResponseEntity.ok( isDeleted);
+    }
+
+
 
     // display movie info
     @GetMapping("/displayMovieInfo")

@@ -9,6 +9,9 @@ import com.example.BookMyMovie.service.SeatService;
 
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+
+import java.time.LocalDateTime;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,17 +24,17 @@ public class SeatController {
     public SeatService seatService;
 
      @GetMapping("/display")
-    public ResponseEntity<Seat[][]> displaySeat() {
+    public ResponseEntity<Seat[][]> displaySeat(LocalDateTime movieDateTime) {
 
-        Seat[][] response = seatService.displayStoreSeat();
+        Seat[][] response = seatService.displayAndStoreSeat(  movieDateTime);
 
         return ResponseEntity.ok(response);
     }
 
 
     @PostMapping("/booking")
-    public ResponseEntity<String> bookSeat(@RequestParam String seatNumber) {
-        seatService.bookSeat(seatNumber);
+    public ResponseEntity<String> bookSeat(@RequestParam String seatNumber , LocalDateTime movieDateTime) {
+        seatService.bookSeat(seatNumber , movieDateTime);
 
         return ResponseEntity.ok("Seat boooked Successfully");
     }
