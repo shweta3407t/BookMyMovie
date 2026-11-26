@@ -47,7 +47,7 @@ public class MovieController {
             @RequestParam("language") String language) throws IOException {
 
                 System.out.println("sssssssssssssssssssssssss");
-        movieService.addMovie(movieName, poster, price, language);
+        movieService.addMovie(movieName, poster,language);
         return ResponseEntity.ok("Movie added successfully");
     }
 

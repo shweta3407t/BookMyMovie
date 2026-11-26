@@ -27,11 +27,11 @@ public class MovieService {
     public MovieRepository movieRepository;
 
     /// add movie
-    public void addMovie(String movieName, MultipartFile poster, Long price , String language) throws IOException {
+    public void addMovie(String movieName, MultipartFile poster,  String language) throws IOException {
 
         Movie movie = new Movie();
         movie.setName(movieName);
-        movie.setPrice(price);
+       
         movie.setLanguage(language);
         movie.setReleaseData( LocalDate.now());
 
@@ -78,7 +78,6 @@ public class MovieService {
         for (Movie movie : movieList) {
             response.setName(movie.getName());
             response.setPosterThumbnailUrl(movie.getPosterThumbnailUrl());
-            response.setPrice(movie.getPrice());
             response.setName(movie.getName());
             response.setReleaseData(movie.getReleaseData());
         }

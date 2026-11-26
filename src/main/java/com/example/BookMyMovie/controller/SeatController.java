@@ -5,7 +5,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.BookMyMovie.models.Seat;
-import com.example.BookMyMovie.service.TheaterService;
+import com.example.BookMyMovie.service.SeatService;
 
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -13,33 +13,39 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 
+@RestController
+@RequestMapping("/api/movie/seat")
+public class SeatController {
 
+    @Autowired
+    public SeatService seatService;
 
-@RestController 
-@RequestMapping ("/api/movie/seat")
-public class BookingSeatController {
+     @GetMapping("/display")
+    public ResponseEntity<Seat[][]> displaySeat() {
 
-    @Autowired 
-    public TheaterService theaterService;
+        Seat[][] response = seatService.displayStoreSeat();
+
+        return ResponseEntity.ok(response);
+    }
 
 
     @PostMapping("/booking")
-    public String bookingSeat(@RequestParam  String entity) {
-        //TODO: process POST request
-        
-        return entity;
+    public ResponseEntity<String> bookSeat(@RequestParam String seatNumber) {
+        seatService.bookSeat(seatNumber);
+
+        return ResponseEntity.ok("Seat boooked Successfully");
     }
 
 
-    @GetMapping("/display")
-    public  ResponseEntity< Seat[][]>  displaySeat() {
+    // @PostMapping("/payment")
+    // public String payment(@RequestBody  String seatNumber ) {
+    //     //TODO: process POST request
+
+    //     sea
         
-        Seat[][] response =theaterService.displaySeat();
-
-
-        return ResponseEntity.ok( response);
-    }
-    
+    //     return entity;
+    // }
     
 
+    
 }

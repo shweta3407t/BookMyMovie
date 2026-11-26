@@ -1,13 +1,30 @@
 package com.example.BookMyMovie.service;
 
+ import com.example.BookMyMovie.repository.MovieRepository;
+import com.example.BookMyMovie.repository.SeatRepository;
+
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.example.BookMyMovie.models.Seat;
+import com.example.BookMyMovie.models.SeatStatus;
 
 @Service
-public class TheaterService {
+public class SeatService {
 
-    public Seat[][] displaySeat() {
+    private SeatStatus seatStatus;
+
+    public SeatService(SeatStatus seatStatus) {
+        this.seatStatus = seatStatus;
+    }
+
+    @Autowired
+    public SeatRepository seatRepository;
+
+    // display seats and store in database
+    public Seat[][] displayStoreSeat() {
 
         int rows = 12;
         int columns = 15;
@@ -16,18 +33,47 @@ public class TheaterService {
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < columns; j++) {
                 String seatNumber = (char) ('A' + i) + String.valueOf(j + 1);
-                String seatType = ( i <= 5  || j== i  ) ? "Gold" : " Silver";
+                String seatType = (i <= 5 || j == i) ? "Gold" : " Silver";
+                Long price = (long) 500;
+                if (seatType.equals("Gold")) {
+                    price += 400;
+                }
 
-                seatArray[i][j] = new Seat(seatNumber, seatType);
+                SeatStatus  status = seatStatus.AVAILABLE;
+
+                seatArray[i][j] = new Seat(seatNumber, seatType, price, status );
 
             }
         }
 
-        Seat seat = seatArray[0][0];
-        System.out.println("Booked Seat: " + seat.getSeatNumber() + " (" + seat.getSeatType() + ")");
+        for (Seat[] seats : seatArray) {
+            for (Seat seat : seats) {
+                
+                seatRepository.save( seat);
+            }
+
+        }
 
         return seatArray;
 
     }
+
+    //book seat
+    public void bookSeat(String seatNumber) {
+        //get data of this seat
+        //status update 
+
+        Seat seatInfo = seatRepository.getElementBySeatNumber(seatNumber);
+         seatInfo.setSeatStatus( SeatStatus.BOOKED);
+
+
+        
+
+        
+
+    }
+
+    //payment 
+
 
 }

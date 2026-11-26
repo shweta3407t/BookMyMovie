@@ -24,7 +24,7 @@ public class Movie {
     private Long id;
     private String name;
     private String posterThumbnailUrl;
-    private Long price;
+   
     private String language;
     private LocalDate releaseData;
 
