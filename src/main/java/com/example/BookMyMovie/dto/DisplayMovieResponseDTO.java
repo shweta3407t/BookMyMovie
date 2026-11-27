@@ -15,8 +15,7 @@ public class DisplayMovieResponseDTO {
     private Long id ;
     private String name;
     private String posterThumbnailUrl;
-    private Long price;
-    private String language;
+     private String language;
     private LocalDateTime movieDateTime;
 
 

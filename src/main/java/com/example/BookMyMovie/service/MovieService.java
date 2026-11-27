@@ -165,14 +165,15 @@ public class MovieService {
         DisplayMovieResponseDTO response = new DisplayMovieResponseDTO();
 
         List<Movie> movieList = movieRepository.findAll();
-
-        for (Movie movie : movieList) {
-            response.setId(movie.getId());
+        movieList.forEach((movie) -> {
+             response.setId(movie.getId());
             response.setName(movie.getName());
             response.setPosterThumbnailUrl(movie.getPosterThumbnailUrl());
-            response.setName(movie.getName());
-            response.setMovieDateTime(movie.getMovieDataTime());
-        }
+            response.setLanguage(movie.getLanguage());
+             response.setMovieDateTime(movie.getMovieDataTime());
+        });
+
+        
 
         return response;
     }

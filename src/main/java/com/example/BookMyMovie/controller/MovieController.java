@@ -98,13 +98,10 @@ public class MovieController {
 
 
 
-
-
-
-
-    // display movie info
+    ////first call this  then call posterthumbnail
+    //// display movie info
     @GetMapping("/displayMovieInfo")
-    public ResponseEntity<DisplayMovieResponseDTO> displayMovieInfo(@RequestParam String thumbnailUrl) {
+    public ResponseEntity<DisplayMovieResponseDTO> displayMovieInfo( ) {
 
         DisplayMovieResponseDTO response = movieService.displayMovieInfo();
 
@@ -114,10 +111,14 @@ public class MovieController {
 
     // display posterThumbnailImage
     @GetMapping("/posterThumbnail")
-    public ResponseEntity<Resource> showMovieThumbnailImage(@RequestParam String thumbnailUrl) throws IOException {
+    public ResponseEntity<Resource> showMovieThumbnailImage(@RequestParam("thumbnailUrl") String thumbnailUrl) throws IOException {
 
+        ///extract unique file name from url
+
+        String uniqueThumbnailFileName= thumbnailUrl.substring(thumbnailUrl.lastIndexOf("/") + 1);
+        
         // get image from mimio
-        ResponseBytes<GetObjectResponse> imageFile = s3StorageService.displayMoviePoster(thumbnailUrl);
+        ResponseBytes<GetObjectResponse> imageFile = s3StorageService.displayMoviePoster(uniqueThumbnailFileName);
         byte[] data = imageFile.asByteArray();
         ByteArrayResource resource = new ByteArrayResource(data);
 
