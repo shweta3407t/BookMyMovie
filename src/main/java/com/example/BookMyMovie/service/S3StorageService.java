@@ -1,22 +1,21 @@
 package com.example.BookMyMovie.service;
 
 import java.io.IOException;
+import java.util.List;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
+
+import com.example.BookMyMovie.models.Movie;
 
 import software.amazon.awssdk.awscore.exception.AwsServiceException;
 import software.amazon.awssdk.core.ResponseBytes;
 import software.amazon.awssdk.core.exception.SdkClientException;
 import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.S3Client;
-import software.amazon.awssdk.services.s3.model.DeleteMarkerReplication;
 import software.amazon.awssdk.services.s3.model.DeleteObjectRequest;
-import software.amazon.awssdk.services.s3.model.DeleteObjectResponse;
-import software.amazon.awssdk.services.s3.model.EncryptionTypeMismatchException;
-import software.amazon.awssdk.services.s3.model.GetObjectAclRequest;
-import software.amazon.awssdk.services.s3.model.GetObjectAclResponse;
+ import software.amazon.awssdk.services.s3.model.EncryptionTypeMismatchException;
 import software.amazon.awssdk.services.s3.model.GetObjectRequest;
 import software.amazon.awssdk.services.s3.model.GetObjectResponse;
 import software.amazon.awssdk.services.s3.model.InvalidRequestException;
@@ -28,9 +27,9 @@ import software.amazon.awssdk.services.s3.model.TooManyPartsException;
 @Service
 public class S3StorageService {
 
-     String endpoint;
-       String bucketName;
-       S3Client s3Client;
+   String endpoint;
+   String bucketName;
+   S3Client s3Client;
 
    public S3StorageService(S3Client s3Client,
          @Value("${minio.endpoint}") String endpoint,
@@ -42,7 +41,7 @@ public class S3StorageService {
       this.endpoint = endpoint;
    }
 
-   //upload poster
+   // upload poster
    public String uploadFile(MultipartFile file, String uniqueOriginalFileName)
          throws InvalidRequestException, InvalidWriteOffsetException, TooManyPartsException,
          EncryptionTypeMismatchException, S3Exception, AwsServiceException, SdkClientException, IOException {
@@ -68,17 +67,28 @@ public class S3StorageService {
       return s3Client.getObjectAsBytes(getObjectRequest);
    }
 
+   // delete poster
+   public void deleteMoviePoster(String key) {
+ 
 
-   //delete poster
-    public  DeleteObjectResponse deleteMoviePoster(String key) {
-       DeleteObjectRequest  deleteObjectRequest = DeleteObjectRequest.builder()
-            .bucket(bucketName)
+      System.out.println("value of key" + key);
+      s3Client.deleteObject(DeleteObjectRequest.builder().bucket(bucketName)
             .key(key)
-            .build();
-
-      return s3Client.deleteObject(deleteObjectRequest);
+            .build());
    }
 
+   //All  delete poster
+   public void deleteAllMoviePoster(List<Movie> listOfMovie) {
+      if (listOfMovie == null || listOfMovie.isEmpty())
+         return;
 
+      listOfMovie.forEach((movie) -> {
+         String thumbnailFileName = movie.getPosterThumbnailUrl()
+               .substring(movie.getPosterThumbnailUrl().lastIndexOf("/") + 1);
+         deleteMoviePoster(thumbnailFileName);
+
+      });
+
+   }
 
 }

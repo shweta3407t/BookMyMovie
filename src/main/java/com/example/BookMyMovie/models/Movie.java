@@ -1,8 +1,7 @@
 package com.example.BookMyMovie.models;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-
+ import java.time.LocalDateTime;
+ 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -26,7 +25,7 @@ public class Movie {
     private String posterThumbnailUrl;
    
     private String language;
-    private LocalDate releaseData;
+    private  LocalDateTime movieDataTime;
 
      
 }

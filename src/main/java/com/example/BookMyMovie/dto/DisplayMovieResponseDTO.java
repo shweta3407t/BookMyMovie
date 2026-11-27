@@ -1,6 +1,6 @@
 package com.example.BookMyMovie.dto;
 
-import java.time.LocalDate;
+ import java.time.LocalDateTime;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -12,12 +12,12 @@ import lombok.Setter;
 @AllArgsConstructor 
 @NoArgsConstructor 
 public class DisplayMovieResponseDTO {
-    
+    private Long id ;
     private String name;
     private String posterThumbnailUrl;
     private Long price;
     private String language;
-    private LocalDate releaseData;
+    private LocalDateTime movieDateTime;
 
 
 }
