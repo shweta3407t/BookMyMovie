@@ -10,10 +10,12 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -31,14 +33,11 @@ import software.amazon.awssdk.services.s3.model.GetObjectResponse;
   @CrossOrigin(origins = "*")
 
 public class MovieController {
-     
+    //dependency injection
 
-    public final MovieService movieService;
- 
-    @Autowired
-    public S3StorageService s3StorageService;
-
-
+    private S3StorageService s3StorageService;
+    private final MovieService movieService;
+  
     MovieController(MovieService movieService , S3StorageService s3StorageService) {
         this.movieService = movieService;
         this.s3StorageService=s3StorageService;
@@ -60,7 +59,7 @@ public class MovieController {
     }
 
      // update movie
-    @PostMapping ("/update")
+    @PutMapping ("/update")
     // @PatchMapping ( value = "/update", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<String> updateMovie(
         @RequestParam ("id") Long id , 
@@ -79,7 +78,7 @@ public class MovieController {
 
 
     //delete movie
-    @PostMapping ("/delete")
+    @DeleteMapping  ("/delete")
     // ( value = "/add", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<String> deleteMovie(@RequestParam("movieId")  Long movieId ) throws IOException {
 
@@ -88,7 +87,7 @@ public class MovieController {
     }
 
      //delete movie
-    @PostMapping ("/deleteAll")
+    @DeleteMapping  ("/deleteAll")
     // ( value = "/add", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<String> deleteAllMovie() throws IOException {
 

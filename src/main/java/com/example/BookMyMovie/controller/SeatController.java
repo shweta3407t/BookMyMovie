@@ -8,6 +8,7 @@ import com.example.BookMyMovie.models.Seat;
 import com.example.BookMyMovie.service.SeatService;
 
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 
 import java.time.LocalDateTime;
 
@@ -15,10 +16,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 
 @RestController
 @RequestMapping("/api/movie/seat")
-  @CrossOrigin(origins = "*")
+@CrossOrigin(origins = "*")
 
 public class SeatController {
 
@@ -26,7 +28,7 @@ public class SeatController {
     public SeatService seatService;
 
     @GetMapping("/display")
-    public ResponseEntity<Seat[][]> displaySeat(LocalDateTime movieDateTime) {
+    public ResponseEntity<Seat[][]> displaySeat(@RequestParam("movieDateTime") LocalDateTime movieDateTime) {
 
         Seat[][] response = seatService.displayAndStoreSeat(movieDateTime);
 
@@ -34,19 +36,26 @@ public class SeatController {
     }
 
     // book seat
-    @PostMapping("/booking")
-    public ResponseEntity<String> bookSeat(@RequestParam String seatNumber, LocalDateTime movieDateTime) {
-        seatService.bookSeat(seatNumber, movieDateTime);
+    @PutMapping("/booking")
+    public ResponseEntity<String> bookSeat(
+            // @RequestParam("seatNumber") String seatNumber,
+            @RequestParam("movieDateTime") LocalDateTime movieDateTime,
+            @RequestParam("id") Long id) {
+        Boolean isSeatBooked = seatService.bookSeat(id, movieDateTime);
 
-        return ResponseEntity.ok("Seat boooked Successfully");
+        if (isSeatBooked) {
+            return ResponseEntity.ok("seat booked successfully");
+        }
+
+        return ResponseEntity.ok(" seat not booked");
     }
 
     // cancel seat
-    @PostMapping("/cancel")
+    @PutMapping("/cancel")
     public ResponseEntity<String> cancelSeat(@RequestParam String seatNumber, LocalDateTime movieDateTime) {
         seatService.cancelSeat(seatNumber, movieDateTime);
 
-        return ResponseEntity.ok("Seat boooked Successfully");
+        return ResponseEntity.ok("seat canceled succcesssfully");
     }
 
 }
