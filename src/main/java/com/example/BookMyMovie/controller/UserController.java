@@ -8,6 +8,7 @@ import com.example.BookMyMovie.service.UserService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -24,8 +25,8 @@ public class UserController {
     @Autowired 
     public  UserService userService;
 
-    @PostMapping("/add")
-    public String addUser(
+    @PostMapping("/register")
+    public  ResponseEntity<String>  register(
         @RequestParam("name")  String name , 
         @RequestParam("password") String password ,
         @RequestParam("email")  String email,
@@ -33,10 +34,10 @@ public class UserController {
          
         userService.addUser(name, password, email , role );
 
-        return "usr added successfully";
+        return  ResponseEntity.ok( "usr added successfully");
     }
 
-    @PutMapping("path/{id}")
+    @PutMapping("/update")
     public String putMethodName( 
           @RequestParam("name")  String name , 
         @RequestParam("password") String password ,
@@ -47,7 +48,7 @@ public class UserController {
     }
 
 
-    @DeleteMapping ("path")
+    @DeleteMapping ("deleteUser")
     public String  delete(@RequestParam Long id) {
         userService.deleteUser(id);
         return new String("User deleted ");
@@ -55,10 +56,10 @@ public class UserController {
     
     
 
-    @GetMapping("path")
+    @DeleteMapping ("deleteAllUser")
     public String deleteAllUser( ) {
         userService.deleteAllUser();
-        return new String("All user deleted ");
+        return new String("All usDeleteMappinger deleted ");
     }
     
 

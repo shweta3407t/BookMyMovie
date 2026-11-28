@@ -88,7 +88,12 @@
 			<scope>compile</scope>
 		</dependency>
 
-		 
+		<!-- Source:  spring-boot-starter-security -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+			<version>4.1.2</version>
+		</dependency>
 	</dependencies>
 
 
