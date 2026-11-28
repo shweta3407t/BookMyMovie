@@ -36,7 +36,7 @@ public class SeatService {
                 SeatStatus status;
 
                 // if (currentDateTime.isAfter(movieDateTime)) {
-                //     status = SeatStatus.LOCKED;
+                // status = SeatStatus.LOCKED;
                 // }
                 status = SeatStatus.AVAILABLE;
 
@@ -59,7 +59,7 @@ public class SeatService {
     }
 
     // book seat
-    public Boolean bookSeat(Long id, LocalDateTime movieDateTime) {
+    public Boolean bookSeat(Long id) {
         // get data of this seat
         // status update
 
@@ -70,29 +70,29 @@ public class SeatService {
         if (seatInfo.getSeatStatus() == SeatStatus.AVAILABLE) {
             seatInfo.setSeatStatus(SeatStatus.BOOKED);
             seatRepository.save(seatInfo);
-               System.out.println("seat info 222" + seatInfo.getSeatStatus() + "," + seatInfo.getSeatNumber());
-            return  true;
+            System.out.println("seat info 222" + seatInfo.getSeatStatus() + "," + seatInfo.getSeatNumber());
+            return true;
         }
 
- 
         return false;
 
     }
 
     // cancel seat
-    public void cancelSeat(String seatNumber, LocalDateTime movieDateTime) {
+    public Boolean cancelSeat(Long id ) {
 
-        Seat seatInfo = seatRepository.findBySeatNumber(seatNumber);
+        Seat seatInfo = seatRepository.findById(id).orElseThrow(() -> new RuntimeException("movie does bot exist "));
 
-        LocalDateTime currentDateTime = LocalDateTime.now();
+ 
+        if (seatInfo.getSeatStatus() == SeatStatus.BOOKED) {
 
-        if (currentDateTime.isAfter(movieDateTime)) {
-            if (seatInfo.getSeatStatus() == SeatStatus.BOOKED) {
+            seatInfo.setSeatStatus(SeatStatus.AVAILABLE);
+            seatRepository.save(seatInfo);
+            return true;
 
-                seatInfo.setSeatStatus(SeatStatus.AVAILABLE);
-            }
         }
 
+        return false;
     }
 
     // payment

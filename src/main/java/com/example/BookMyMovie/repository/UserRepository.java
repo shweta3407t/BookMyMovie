@@ -1,5 +1,9 @@
 package com.example.BookMyMovie.repository;
 
-public class UserRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.example.BookMyMovie.models.User;
+
+public interface  UserRepository  extends JpaRepository<User , Long >{
 
 }
