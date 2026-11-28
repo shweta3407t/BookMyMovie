@@ -1,10 +1,9 @@
 package com.example.BookMyMovie.service;
-
-import java.util.HashSet;
-import java.util.Set;
+ 
 
 import org.springframework.beans.factory.annotation.Autowired;
- import org.springframework.stereotype.Service;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
 
 import com.example.BookMyMovie.models.Role;
 import com.example.BookMyMovie.models.User;
@@ -17,29 +16,25 @@ public class UserService {
     @Autowired
     public UserRepository userRepository;
 
-    // @Autowired
-    // public PasswordEncoder passwordEncoder;
+    @Autowired
+    public  PasswordEncoder passwordEncoder;
 
     @Autowired
     public RoleRepository roleRepository;
 
     // add
-    public void addUser(String name, String password, String email, String userRole) {
+    public void  register(String name, String password, String email ) {
         User user = new User();
         user.setName(name);
-        // String encodedPassword = passwordEncoder.encode(password);
-        user.setPassword("encodedPassword");
+        String encodedPassword = passwordEncoder.encode(password);
+        user.setPassword(encodedPassword);
         user.setEmail(email);
 
-        Role role = new Role();
-        if (!roleRepository.existsByRoleName(userRole)) {
-            role.setRoleName(userRole);
-            roleRepository.save(role);
-        }
+        Role role = roleRepository.findByRoleName("ROLE_USER") ;
 
-        user.setRole(userRole);
-        // add role in user
-        userRepository.save(user);
+        user.getRoles().add(role);
+
+         userRepository.save(user);
     }
 
     // update

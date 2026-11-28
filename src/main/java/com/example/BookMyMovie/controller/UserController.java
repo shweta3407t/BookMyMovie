@@ -6,35 +6,32 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.BookMyMovie.service.UserService;
 
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.beans.factory.annotation.Autowired;
+ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-
+ 
 
 
 
 @RestController 
-@RequestMapping ("api/movie/user")
+@RequestMapping ("/api/movie/user")
 public class UserController {
 
     @Autowired 
-    public  UserService userService;
+    public   UserService  userService;
 
     @PostMapping("/register")
     public  ResponseEntity<String>  register(
         @RequestParam("name")  String name , 
         @RequestParam("password") String password ,
-        @RequestParam("email")  String email,
-    @RequestParam("role") String role ) {
+        @RequestParam("email")  String email
+      ) {
          
-        userService.addUser(name, password, email , role );
+        userService.register(name, password, email );
 
-        return  ResponseEntity.ok( "usr added successfully");
+        return  ResponseEntity.ok( "user register successfully");
     }
 
     @PutMapping("/update")

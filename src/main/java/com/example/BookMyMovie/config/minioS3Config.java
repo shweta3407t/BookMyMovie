@@ -1,6 +1,5 @@
 package com.example.BookMyMovie.config;
 
-
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -14,27 +13,27 @@ import java.net.URI;
 
 @Configuration
 public class minioS3Config {
-    @Value("${minio.endpoint}")    String endpoint ;
-    @Value("${minio.access-key}")   String accessKey;
-    @Value("${minio.secret-key}")   String secretKey;
+        @Value("${minio.endpoint}")
+        String endpoint;
+        @Value("${minio.access-key}")
+        String accessKey;
+        @Value("${minio.secret-key}")
+        String secretKey;
 
-    @Bean
-    public  S3Client s3Client(){
+        @Bean
+        public S3Client s3Client() {
 
-        return S3Client.builder()
-                .endpointOverride(URI.create(endpoint))
-                .region(Region.AP_EAST_1)
-                .credentialsProvider(StaticCredentialsProvider.create(
-                        AwsBasicCredentials.create(accessKey, secretKey)
-                ))
-                .serviceConfiguration(
-                        S3Configuration.builder()
-                                .pathStyleAccessEnabled(true)
-                                .build())
-                .build();
+                return S3Client.builder()
+                                .endpointOverride(URI.create(endpoint))
+                                .region(Region.AP_EAST_1)
+                                .credentialsProvider(StaticCredentialsProvider.create(
+                                                AwsBasicCredentials.create(accessKey, secretKey)))
+                                .serviceConfiguration(
+                                                S3Configuration.builder()
+                                                                .pathStyleAccessEnabled(true)
+                                                                .build())
+                                .build();
 
-    }
-
-
+        }
 
 }

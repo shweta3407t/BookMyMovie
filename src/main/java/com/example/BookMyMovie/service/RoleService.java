@@ -7,7 +7,7 @@ import com.example.BookMyMovie.models.Role;
 import com.example.BookMyMovie.repository.RoleRepository;
 
 @Service 
-public class roleService {
+public class RoleService {
 
     @Autowired 
     public RoleRepository roleRepository;
