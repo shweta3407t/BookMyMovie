@@ -19,22 +19,22 @@ public class SecurityConfig {
       return new BCryptPasswordEncoder();
    }
 
-    @Bean
-    public UserDetailsService userDetailsService() {
-        return new  CustomUserDetailService();
-    }
-
-   // @Bean
-   // public DaoAuthenticationProvider daoAuthenticationProvider(PasswordEncoder passwordEncoder,
-   //       CustomUserDetailService customUserDetailService) {
-   //    DaoAuthenticationProvider provider = new DaoAuthenticationProvider(customUserDetailService);
-   //    return provider;
-   // }
+   //  @Bean
+   //  public UserDetailsService userDetailsService() {
+   //      return new  CustomUserDetailService();
+   //  }
 
    @Bean
-   public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity ) {
+   public DaoAuthenticationProvider daoAuthenticationProvider(PasswordEncoder passwordEncoder,
+         CustomUserDetailService customUserDetailService) {
+      DaoAuthenticationProvider provider = new DaoAuthenticationProvider(customUserDetailService);
+      return provider;
+   }
+
+   @Bean
+   public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity , DaoAuthenticationProvider provider ) {
       httpSecurity.csrf(csrf -> csrf.disable())
-            // .authenticationProvider(provider)
+            .authenticationProvider(provider)
             .formLogin(Customizer.withDefaults())
             .httpBasic(Customizer.withDefaults())
             .authorizeHttpRequests(auth -> auth.requestMatchers("/api/movie/user/register", "/api/movie/role/**")

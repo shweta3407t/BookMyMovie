@@ -30,10 +30,11 @@ public class UserService {
         user.setPassword(encodedPassword);
         user.setEmail(email);
 
-        Role role = roleRepository.findByRoleName("ROLE_USER") ;
+        Role role = roleRepository.findByRoleName("ROLE_USER").
+        orElseThrow(() -> new RuntimeException(" role does bot exist ")) ;
 
         user.getRoles().add(role);
-
+ 
          userRepository.save(user);
     }
 
@@ -42,8 +43,8 @@ public class UserService {
 
         User user = new User();
         user.setName(name);
-        // String encodedPassword = passwordEncoder.encode(password);
-        user.setPassword("encodedPassword");
+        String encodedPassword = passwordEncoder.encode(password);
+        user.setPassword(encodedPassword);
         user.setEmail(email);
         userRepository.save(user);
     }

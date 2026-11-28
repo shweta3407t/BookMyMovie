@@ -8,7 +8,7 @@ import com.example.BookMyMovie.models.Role;
 
 public interface  RoleRepository  extends  JpaRepository<Role , Long >{
 
-     Role  findByRoleName(String  roleName);
+    Optional<Role>  findByRoleName(String  roleName);
 
     public Boolean existsByRoleName(String roleName);
 }
