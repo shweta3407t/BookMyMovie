@@ -1,0 +1,91 @@
+package com.example.BookMyMovie.dto;
+
+import java.util.List;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+public class PaginatedSearchResponseDTO {
+
+    private List<SearchResponseDTO> Movies;
+
+    private int currentPage;
+    private long totalElements;// number of element come from db on search
+    private long itemLimit;// item in each page
+    private int totalPages;
+    private boolean hasPrevious;
+    private boolean hasNext;
+
+    public PaginatedSearchResponseDTO(List<SearchResponseDTO> movies, int currentPage, long totalElements,
+            long itemLimit, int totalPages, boolean hasPrevious, boolean hasNext) {
+        Movies = movies;
+        this.currentPage = currentPage;
+        this.totalElements = totalElements;
+        this.itemLimit = itemLimit;
+        this.totalPages = totalPages;
+        this.hasPrevious = hasPrevious;
+        this.hasNext = hasNext;
+    }
+
+    public PaginatedSearchResponseDTO() {
+    }
+
+    public List<SearchResponseDTO> getMovies() {
+        return Movies;
+    }
+
+    public void setMovies(List<SearchResponseDTO> movies) {
+        Movies = movies;
+    }
+
+    public int getCurrentPage() {
+        return currentPage;
+    }
+
+    public void setCurrentPage(int currentPage) {
+        this.currentPage = currentPage;
+    }
+
+    public long getTotalElements() {
+        return totalElements;
+    }
+
+    public void setTotalElements(long totalElements) {
+        this.totalElements = totalElements;
+    }
+
+    public long getItemLimit() {
+        return itemLimit;
+    }
+
+    public void setItemLimit(long itemLimit) {
+        this.itemLimit = itemLimit;
+    }
+
+    public int getTotalPages() {
+        return totalPages;
+    }
+
+    public void setTotalPages(int totalPages) {
+        this.totalPages = totalPages;
+    }
+
+    public boolean isHasPrevious() {
+        return hasPrevious;
+    }
+
+    public void setHasPrevious(boolean hasPrevious) {
+        this.hasPrevious = hasPrevious;
+    }
+
+    public boolean isHasNext() {
+        return hasNext;
+    }
+
+    public void setHasNext(boolean hasNext) {
+        this.hasNext = hasNext;
+    }
+
+}

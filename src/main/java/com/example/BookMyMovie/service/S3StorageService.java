@@ -82,7 +82,7 @@ public class S3StorageService {
       if (listOfMovie == null || listOfMovie.isEmpty())
          return;
 
-      listOfMovie.forEach((movie) -> {
+      listOfMovie.forEach( movie -> {
          String thumbnailFileName = movie.getPosterThumbnailUrl()
                .substring(movie.getPosterThumbnailUrl().lastIndexOf("/") + 1);
          deleteMoviePoster(thumbnailFileName);

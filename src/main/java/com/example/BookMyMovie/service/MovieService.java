@@ -4,7 +4,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -54,7 +53,6 @@ public class MovieService {
 
         /// convert byte[] into multipart
         MultipartFile compressedThumbnailFile = new CustomMultipartFile(
-
                 outputStream.toByteArray(),
                 "file",
                 poster.getOriginalFilename(),
@@ -82,7 +80,6 @@ public class MovieService {
 
         // poster
         // unique file name
-
         // delete old poster
         String oldPoster = movie.getPosterThumbnailUrl();
         s3StorageService.deleteMoviePoster(oldPoster);
@@ -104,7 +101,6 @@ public class MovieService {
 
         /// convert byte[] into multipart
         MultipartFile compressedThumbnailFile = new CustomMultipartFile(
-
                 outputStream.toByteArray(),
                 "file",
                 newPoster.getOriginalFilename(),
@@ -128,7 +124,6 @@ public class MovieService {
                     .orElseThrow(() -> new RuntimeException("movie does not exist "));
 
             // delete from minio bucket
-
             String thumbnailFileName = movieInfo.getPosterThumbnailUrl()
                     .substring(movieInfo.getPosterThumbnailUrl().lastIndexOf("/") + 1);
             s3StorageService.deleteMoviePoster(thumbnailFileName);
@@ -148,7 +143,6 @@ public class MovieService {
     public String deleteAllMovie() {
 
         // delete from minio bucket
-
         List<Movie> listOfMovie = movieRepository.findAll();
 
         // delete from db and minio
@@ -165,15 +159,13 @@ public class MovieService {
         DisplayMovieResponseDTO response = new DisplayMovieResponseDTO();
 
         List<Movie> movieList = movieRepository.findAll();
-        movieList.forEach((movie) -> {
-             response.setId(movie.getId());
+        movieList.forEach(movie -> {
+            response.setId(movie.getId());
             response.setName(movie.getName());
             response.setPosterThumbnailUrl(movie.getPosterThumbnailUrl());
             response.setLanguage(movie.getLanguage());
-             response.setMovieDateTime(movie.getMovieDataTime());
+            response.setMovieDateTime(movie.getMovieDataTime());
         });
-
-        
 
         return response;
     }

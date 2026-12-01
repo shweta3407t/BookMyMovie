@@ -72,10 +72,9 @@ import com.example.BookMyMovie.service.CustomUserDetailService;
 
    @Bean
    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity,
-       JwtAuthenticationConverter jwtAuthenticationConverter) {
+       JwtAuthenticationConverter jwtAuthenticationConverter , DaoAuthenticationProvider provider) {
       httpSecurity.csrf(csrf -> csrf.disable())
-            // .authenticationProvider(provider)// default ho jata hai
-
+            .authenticationProvider(provider)// default ho jata hai
             .authorizeHttpRequests(auth -> auth
                .requestMatchers(
                   "/api/movie/user/register", 
