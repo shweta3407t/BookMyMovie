@@ -10,45 +10,44 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.BookMyMovie.dto.PaginatedResponseDTO;
+import com.example.BookMyMovie.dto.PaginatedSearchResponseDTO;
 import com.example.BookMyMovie.repository.MovieRepository;
 import com.example.BookMyMovie.service.MovieService;
+import com.example.BookMyMovie.service.SearchMovieService;
 
 @RestController
 @RequestMapping("api/movie/search")
 public class SearchMovieController {
 
     @Autowired
-    public MovieService movieService;
+    public SearchMovieService searchMovieService;
 
-    // //search
-    // @GetMapping("/keyword")
-    // public ResponseEntity<PaginatedResponseDTO> searchImagesByKeyword(
-    // @RequestParam("keyword" ) String keyword ,
-    // @RequestParam(value = "page" ) int page,
-    // @RequestParam(value = "size" ) int size
-    // ) {
+    // search by ketword
+    @GetMapping("/keyword")
+    public ResponseEntity<PaginatedSearchResponseDTO> searchImagesByKeyword(
+            @RequestParam("keyword") String keyword,
+            @RequestParam(value = "page") int page,
+            @RequestParam(value = "size") int size) {
 
-    // Pageable pageable=PageRequest.of( page , size);
+        Pageable pageable = PageRequest.of(page, size);
 
-    // System.out.println("search start ");
-    // PaginatedResponseDTO results = movieService.searchMovieByKeyWord(keyword ,
-    // pageable);
-    // System.out.println("serach end");
-    // return ResponseEntity.ok(results);
+        System.out.println("search start ");
+        PaginatedSearchResponseDTO results = searchMovieService.searchImagesByKeyWord(keyword,
+                pageable);
+        System.out.println("serach end");
+        return ResponseEntity.ok(results);
 
-    // }
+    }
 
-    // @GetMapping
-    // public ResponseEntity<PaginatedResponseDTO > searchAllImage(
-    // @RequestParam(value = "page" ) int page,
-    // @RequestParam(value = "size" ) int size
-    // ) {
+    // search all
+    @GetMapping
+    public ResponseEntity<PaginatedSearchResponseDTO> searchAllImage(
+            @RequestParam(value = "page") int page,
+            @RequestParam(value = "size") int size) {
 
-    // Pageable pageable=PageRequest.of( page , size ,
-    // Sort.by("createdAt").descending());
+        Pageable pageable = PageRequest.of(page, size);
 
-    // PaginatedResponseDTO results = movieService.searchAllMovie( pageable);
-    // return ResponseEntity.ok(results);
-    // }
+        PaginatedSearchResponseDTO results = searchMovieService.searchAllImage(pageable);
+        return ResponseEntity.ok(results);
+    }
 }
