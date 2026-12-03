@@ -28,9 +28,9 @@ public class SeatController {
     public SeatService seatService;
 
     @GetMapping("/display")
-    public ResponseEntity<Seat[][]> displaySeat(@RequestParam("movieDateTime") LocalDateTime movieDateTime) {
+    public ResponseEntity<Seat[][]> displaySeat() {
 
-        Seat[][] response = seatService.displayAndStoreSeat(movieDateTime);
+        Seat[][] response = seatService.displayAndStoreSeat();
 
         return ResponseEntity.ok(response);
     }
@@ -40,7 +40,7 @@ public class SeatController {
     public ResponseEntity<String> bookSeat(
 
             @RequestParam("id") Long id) {
-        Boolean isSeatBooked = seatService.bookSeat(id );
+        Boolean isSeatBooked = seatService.bookSeat(id);
 
         if (isSeatBooked) {
             return ResponseEntity.ok("seat booked successfully");
@@ -51,13 +51,13 @@ public class SeatController {
 
     // cancel seat
     @PutMapping("/cancel")
-    public ResponseEntity<String> cancelSeat(@RequestParam  Long id ) {
+    public ResponseEntity<String> cancelSeat(@RequestParam Long id) {
         Boolean isCancled = seatService.cancelSeat(id);
-        if(isCancled){
-              return ResponseEntity.ok("seat canceled succcesssfully");
+        if (isCancled) {
+            return ResponseEntity.ok("seat canceled succcesssfully");
         }
 
-        return ResponseEntity.ok( "seat not canceled");
+        return ResponseEntity.ok("seat not canceled");
     }
 
 }

@@ -1,7 +1,5 @@
 package com.example.BookMyMovie.service;
 
-import com.example.BookMyMovie.repository.SeatRepository;
-
 import java.time.LocalDateTime;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.example.BookMyMovie.models.Seat;
 import com.example.BookMyMovie.models.SeatStatus;
+import com.example.BookMyMovie.repository.SeatRepository;
 
 @Service
 public class SeatService {
@@ -17,7 +16,7 @@ public class SeatService {
     public SeatRepository seatRepository;
 
     // display seats and store in database
-    public Seat[][] displayAndStoreSeat(LocalDateTime movieDateTime) {
+    public Seat[][] displayAndStoreSeat() {
 
         int rows = 12;
         int columns = 15;
@@ -26,7 +25,7 @@ public class SeatService {
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < columns; j++) {
                 String seatNumber = (char) ('A' + i) + String.valueOf(j + 1);
-                String seatType = (i <= 5 || j == i) ? "Gold" : " Silver";
+                String seatType = (i <= 4) ? "Gold" : " Silver";
                 Long price = (long) 500;
                 if (seatType.equals("Gold")) {
                     price += 400;
@@ -60,8 +59,6 @@ public class SeatService {
 
     // book seat
     public Boolean bookSeat(Long id) {
-        // get data of this seat
-        // status update
 
         Seat seatInfo = seatRepository.findById(id).orElseThrow(() -> new RuntimeException("movie does bot exist "));
 
@@ -79,11 +76,10 @@ public class SeatService {
     }
 
     // cancel seat
-    public Boolean cancelSeat(Long id ) {
+    public Boolean cancelSeat(Long id) {
 
         Seat seatInfo = seatRepository.findById(id).orElseThrow(() -> new RuntimeException("movie does bot exist "));
 
- 
         if (seatInfo.getSeatStatus() == SeatStatus.BOOKED) {
 
             seatInfo.setSeatStatus(SeatStatus.AVAILABLE);
