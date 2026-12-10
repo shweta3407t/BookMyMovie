@@ -15,12 +15,12 @@ public class SeatService {
     @Autowired
     public SeatRepository seatRepository;
 
-    // display seats and store in database
-    public Seat[][] displayAndStoreSeat() {
+    int rows = 12;
+    int columns = 15;
+    Seat[][] seatArray = new Seat[rows][columns];
 
-        int rows = 12;
-        int columns = 15;
-        Seat[][] seatArray = new Seat[rows][columns];
+    // display seats and store in database
+    public void storeSeat() {
 
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < columns; j++) {
@@ -50,8 +50,10 @@ public class SeatService {
 
                 seatRepository.save(seat);
             }
-
         }
+    }
+
+    public Seat[][] displaySeat() {
 
         return seatArray;
 
@@ -61,8 +63,6 @@ public class SeatService {
     public Boolean bookSeat(Long id) {
 
         Seat seatInfo = seatRepository.findById(id).orElseThrow(() -> new RuntimeException("movie does bot exist "));
-
-        System.out.println("seat info  111" + seatInfo.getSeatStatus());
 
         if (seatInfo.getSeatStatus() == SeatStatus.AVAILABLE) {
             seatInfo.setSeatStatus(SeatStatus.BOOKED);
