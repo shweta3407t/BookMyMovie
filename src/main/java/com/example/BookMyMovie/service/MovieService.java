@@ -30,7 +30,7 @@ public class MovieService {
     public SeatService seatService;
 
     /// add movie
-    public Long addMovie(String movieName, MultipartFile poster, String language, LocalDateTime time)
+    public void addMovie(String movieName, MultipartFile poster, String language, LocalDateTime time)
             throws IOException {
 
         Movie movie = new Movie();
@@ -70,9 +70,10 @@ public class MovieService {
         movieRepository.save(movie);
         Long movieId = movie.getId();
 
+        System.out.println("movie id : " + movieId);
         seatService.storeSeat(movieId);
 
-        return movieId;
+        // return movieId;
 
     }
 

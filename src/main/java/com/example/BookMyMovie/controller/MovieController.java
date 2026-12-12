@@ -44,15 +44,15 @@ public class MovieController {
     // add movie
     @PostMapping ("/add")
     // @PostMapping ( value = "/add", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<Long> addMovie(
+    public ResponseEntity<String> addMovie(
         @RequestParam("movieName") String movieName,
             @ModelAttribute("poster") MultipartFile poster,
             @RequestParam("language") String language , 
             @RequestParam("time")  LocalDateTime time
         ) throws IOException {
 
-        Long movieId =  movieService.addMovie(movieName, poster,language , time);
-        return ResponseEntity.ok(movieId);
+          movieService.addMovie(movieName, poster,language , time);
+        return ResponseEntity.ok("movie added successfully");
     }
 
 
@@ -63,8 +63,7 @@ public class MovieController {
         @RequestParam ("id") Long id , 
         @RequestParam("newMovieName") String movieName,
             @ModelAttribute("newPoster") MultipartFile poster,
-            @RequestParam("newPrice") Long price,
-            @RequestParam("newLanguage") String language , 
+             @RequestParam("newLanguage") String language , 
             @RequestParam("newTime")  LocalDateTime time
         ) throws IOException {
 
