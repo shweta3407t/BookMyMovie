@@ -1,6 +1,6 @@
 package com.example.BookMyMovie.service;
 
-import java.time.LocalDateTime;
+import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -15,12 +15,12 @@ public class SeatService {
     @Autowired
     public SeatRepository seatRepository;
 
-    int rows = 12;
-    int columns = 15;
-    Seat[][] seatArray = new Seat[rows][columns];
-
     // display seats and store in database
-    public void storeSeat() {
+    public void storeSeat(Long movieId) {
+
+        int rows = 12;
+        int columns = 15;
+        Seat[][] seatArray = new Seat[rows][columns];
 
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < columns; j++) {
@@ -30,16 +30,10 @@ public class SeatService {
                 if (seatType.equals("Gold")) {
                     price += 400;
                 }
-
-                LocalDateTime currentDateTime = LocalDateTime.now();
                 SeatStatus status;
-
-                // if (currentDateTime.isAfter(movieDateTime)) {
-                // status = SeatStatus.LOCKED;
-                // }
                 status = SeatStatus.AVAILABLE;
 
-                seatArray[i][j] = new Seat(seatNumber, seatType, price, status);
+                seatArray[i][j] = new Seat(seatNumber, seatType, price, status, movieId);
 
             }
         }
@@ -51,28 +45,48 @@ public class SeatService {
                 seatRepository.save(seat);
             }
         }
+
     }
 
-    public Seat[][] displaySeat() {
+    public Seat[][] displaySeat(Long movieId) {
+        int rows = 12;
+        int columns = 15;
+        Seat[][] seatArray = new Seat[rows][columns];
 
+        List<Seat> listOfSeat = seatRepository.findAllByMovieId(movieId);
+
+        int index = 0;
+
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < columns; j++) {
+
+                if (index < listOfSeat.size()) {
+                    Seat seat = listOfSeat.get(index);
+                    seatArray[i][j] = new Seat(
+                            seat.getId(),
+                            seat.getSeatNumber(),
+                            seat.getSeatType(),
+                            seat.getPrice(),
+                            seat.getSeatStatus(),
+                            seat.getMovieId());
+                    index++;
+                }
+
+            }
+        }
         return seatArray;
-
     }
 
     // book seat
     public Boolean bookSeat(Long id) {
 
-        Seat seatInfo = seatRepository.findById(id).orElseThrow(() -> new RuntimeException("movie does bot exist "));
+        Seat seatInfo = seatRepository.findById(id).orElseThrow(() -> new RuntimeException("seat does bot exist "));
 
         if (seatInfo.getSeatStatus() == SeatStatus.AVAILABLE) {
             seatInfo.setSeatStatus(SeatStatus.BOOKED);
             seatRepository.save(seatInfo);
-            System.out.println("seat info 222" + seatInfo.getSeatStatus() + "," + seatInfo.getSeatNumber());
-            return true;
         }
-
-        return false;
-
+        return true;
     }
 
     // cancel seat
@@ -81,14 +95,11 @@ public class SeatService {
         Seat seatInfo = seatRepository.findById(id).orElseThrow(() -> new RuntimeException("movie does bot exist "));
 
         if (seatInfo.getSeatStatus() == SeatStatus.BOOKED) {
-
             seatInfo.setSeatStatus(SeatStatus.AVAILABLE);
             seatRepository.save(seatInfo);
-            return true;
-
         }
 
-        return false;
+        return true;
     }
 
     // payment

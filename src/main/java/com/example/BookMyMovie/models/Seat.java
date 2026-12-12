@@ -13,29 +13,30 @@ public class Seat {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     private String seatNumber;
-
     private String seatType;
-
     private Long price;
+    private Long movieId;
 
     @Enumerated(EnumType.STRING)
     private SeatStatus seatStatus;
 
-    public Seat(String seatNumber, String seatType, Long price, SeatStatus seatStatus) {
-        this.seatNumber = seatNumber;
-        this.seatType = seatType;
+    public Seat(String seatNumber, String seatType, Long price, SeatStatus seatStatus, Long movieId) {
+
         this.price = price;
+        this.seatNumber = seatNumber;
         this.seatStatus = seatStatus;
+        this.seatType = seatType;
+        this.movieId = movieId;
     }
 
-    public Seat(Long id, Long price, String seatNumber, SeatStatus seatStatus, String seatType) {
+    public Seat(Long id, String seatNumber, String seatType, Long price, SeatStatus seatStatus, Long movieId) {
         this.id = id;
         this.price = price;
         this.seatNumber = seatNumber;
         this.seatStatus = seatStatus;
         this.seatType = seatType;
+        this.movieId = movieId;
     }
 
     public Seat() {
@@ -79,6 +80,14 @@ public class Seat {
 
     public void setSeatStatus(SeatStatus seatStatus) {
         this.seatStatus = seatStatus;
+    }
+
+    public Long getMovieId() {
+        return movieId;
+    }
+
+    public void setMovieId(Long movieId) {
+        this.movieId = movieId;
     }
 
 }

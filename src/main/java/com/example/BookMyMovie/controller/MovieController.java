@@ -3,6 +3,7 @@ package com.example.BookMyMovie.controller;
 import java.io.IOException;
 import java.time.LocalDateTime;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpHeaders;
@@ -33,28 +34,27 @@ import software.amazon.awssdk.services.s3.model.GetObjectResponse;
 public class MovieController {
     //dependency injection
 
+    @Autowired
     private S3StorageService s3StorageService;
-    private final MovieService movieService;
-  
-    MovieController(MovieService movieService , S3StorageService s3StorageService) {
-        this.movieService = movieService;
-        this.s3StorageService=s3StorageService;
-    }
 
-    
+    @Autowired
+    private  MovieService movieService;
+  
+  
     // add movie
     @PostMapping ("/add")
     // @PostMapping ( value = "/add", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<String> addMovie(@RequestParam("movieName") String movieName,
+    public ResponseEntity<Long> addMovie(
+        @RequestParam("movieName") String movieName,
             @ModelAttribute("poster") MultipartFile poster,
-          
             @RequestParam("language") String language , 
             @RequestParam("time")  LocalDateTime time
         ) throws IOException {
 
-         movieService.addMovie(movieName, poster,language , time);
-        return ResponseEntity.ok("Movie added successfully");
+        Long movieId =  movieService.addMovie(movieName, poster,language , time);
+        return ResponseEntity.ok(movieId);
     }
+
 
      // update movie
     @PutMapping ("/update")

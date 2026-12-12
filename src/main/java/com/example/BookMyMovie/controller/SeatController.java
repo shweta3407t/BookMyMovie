@@ -4,7 +4,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -23,25 +22,25 @@ public class SeatController {
     public SeatService seatService;
 
     @GetMapping("/display")
-    public ResponseEntity<Seat[][]> displaySeat() {
+    public ResponseEntity<Seat[][]> displaySeat(@RequestParam Long movieId) {
 
-        Seat[][] response = seatService.displaySeat();
+        Seat[][] response = seatService.displaySeat(movieId);
 
         return ResponseEntity.ok(response);
     }
 
-    @PostMapping("/store")
-    public ResponseEntity<String> storeSeat() {
+    // @PostMapping("/store")
+    // public ResponseEntity<String> storeSeat() {
 
-        seatService.storeSeat();
+    // seatService.storeSeat();
 
-        return ResponseEntity.ok("store seat success fully");
-    }
+    // return ResponseEntity.ok("store seat success fully");
+    // }
 
     // book seat
     @PutMapping("/booking")
     public ResponseEntity<String> bookSeat(@RequestParam("id") Long id) {
-        System.out.println("id --->>" + id);
+
         Boolean isSeatBooked = seatService.bookSeat(id);
 
         if (isSeatBooked) {

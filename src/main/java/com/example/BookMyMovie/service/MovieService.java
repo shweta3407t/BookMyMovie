@@ -26,8 +26,11 @@ public class MovieService {
     @Autowired
     public MovieRepository movieRepository;
 
+    @Autowired
+    public SeatService seatService;
+
     /// add movie
-    public void addMovie(String movieName, MultipartFile poster, String language, LocalDateTime time)
+    public Long addMovie(String movieName, MultipartFile poster, String language, LocalDateTime time)
             throws IOException {
 
         Movie movie = new Movie();
@@ -65,6 +68,11 @@ public class MovieService {
         movie.setPosterThumbnailUrl(posterThumbnailUrl);
 
         movieRepository.save(movie);
+        Long movieId = movie.getId();
+
+        seatService.storeSeat(movieId);
+
+        return movieId;
 
     }
 
