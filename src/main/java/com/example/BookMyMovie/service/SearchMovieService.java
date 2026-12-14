@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.example.BookMyMovie.dto.PaginatedSearchResponseDTO;
 import com.example.BookMyMovie.dto.SearchResponseDTO;
@@ -20,6 +21,7 @@ public class SearchMovieService {
         public MovieRepository movieRepository;
 
         // search by keyword
+        @Transactional
         public PaginatedSearchResponseDTO searchImagesByKeyWord(String keyWord, Pageable pageable) {
 
                 // code id image with keywird not exist
@@ -52,6 +54,7 @@ public class SearchMovieService {
         }
 
         // all search
+        @Transactional
         public PaginatedSearchResponseDTO searchAllImage(Pageable pageable) {
 
                 Page<Movie> page = movieRepository.findAll(pageable);

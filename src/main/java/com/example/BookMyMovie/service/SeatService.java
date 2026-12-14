@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.example.BookMyMovie.models.Seat;
 import com.example.BookMyMovie.models.SeatStatus;
@@ -16,6 +17,7 @@ public class SeatService {
     public SeatRepository seatRepository;
 
     // display seats and store in database
+    @Transactional
     public void storeSeat(Long movieId) {
 
         int rows = 12;
@@ -48,6 +50,7 @@ public class SeatService {
 
     }
 
+    @Transactional
     public Seat[][] displaySeat(Long movieId) {
         int rows = 12;
         int columns = 15;
@@ -78,6 +81,7 @@ public class SeatService {
     }
 
     // book seat
+    @Transactional
     public Boolean bookSeat(Long id) {
 
         Seat seatInfo = seatRepository.findById(id).orElseThrow(() -> new RuntimeException("seat does bot exist "));
@@ -90,6 +94,7 @@ public class SeatService {
     }
 
     // cancel seat
+    @Transactional
     public Boolean cancelSeat(Long id) {
 
         Seat seatInfo = seatRepository.findById(id).orElseThrow(() -> new RuntimeException("movie does bot exist "));

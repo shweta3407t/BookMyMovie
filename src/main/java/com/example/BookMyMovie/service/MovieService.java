@@ -8,6 +8,7 @@ import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.example.BookMyMovie.dto.CustomMultipartFile;
@@ -30,12 +31,13 @@ public class MovieService {
     public SeatService seatService;
 
     /// add movie
+    @Transactional
     public void addMovie(String movieName, MultipartFile poster, String language, LocalDateTime time)
             throws IOException {
 
         Movie movie = new Movie();
         movie.setName(movieName);
-
+        movie.setRating(0.0);
         movie.setLanguage(language);
         movie.setMovieDataTime(time);
 
@@ -77,7 +79,24 @@ public class MovieService {
 
     }
 
+    int count = 0;
+
+    @Transactional
+    public Double updateMovieRating(Long rating, Long id) {
+
+        Movie movie = movieRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Movie not found with id: " + id));
+
+        Double oldRating = movie.getRating() != null ? movie.getRating() : 0.0;
+
+        Double newRating = ((oldRating) + rating) / (count);
+        movie.setRating(newRating);
+        count += 1;
+        return newRating;
+    }
+
     /// update movie
+    @Transactional
     public void updateMovie(Long id, String newMovieName, MultipartFile newPoster, String newLanguage,
             LocalDateTime newTime) throws IOException {
 
@@ -126,6 +145,7 @@ public class MovieService {
     }
 
     // delete movie
+    @Transactional
     public String deleteMovie(Long movieId) {
         Boolean isExist = movieRepository.existsById(movieId);
         if (isExist) {
@@ -149,6 +169,7 @@ public class MovieService {
     }
 
     // All delete movie
+    @Transactional
     public String deleteAllMovie() {
 
         // delete from minio bucket
@@ -163,6 +184,7 @@ public class MovieService {
     }
 
     // displey movie
+    @Transactional
     public DisplayMovieResponseDTO displayMovieInfo() {
 
         DisplayMovieResponseDTO response = new DisplayMovieResponseDTO();

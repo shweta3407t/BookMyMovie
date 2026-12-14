@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
- import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -29,75 +29,73 @@ import software.amazon.awssdk.services.s3.model.GetObjectResponse;
 
 @RestController
 @RequestMapping("/api/movie")
-  @CrossOrigin(origins = "*")
+@CrossOrigin(origins = "*")
 
 public class MovieController {
-    //dependency injection
+    // dependency injection
 
     @Autowired
     private S3StorageService s3StorageService;
 
     @Autowired
-    private  MovieService movieService;
-  
-  
-    // add movie
-    @PostMapping ("/add")
-    // @PostMapping ( value = "/add", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<String> addMovie(
-        @RequestParam("movieName") String movieName,
-            @ModelAttribute("poster") MultipartFile poster,
-            @RequestParam("language") String language , 
-            @RequestParam("time")  LocalDateTime time
-        ) throws IOException {
+    private MovieService movieService;
 
-          movieService.addMovie(movieName, poster,language , time);
+    // add movie
+    @PostMapping("/add")
+    // @PostMapping ( value = "/add", consumes =
+    // MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<String> addMovie(
+            @RequestParam("movieName") String movieName,
+            @ModelAttribute("poster") MultipartFile poster,
+            @RequestParam("language") String language,
+            @RequestParam("time") LocalDateTime time) throws IOException {
+
+        movieService.addMovie(movieName, poster, language, time);
         return ResponseEntity.ok("movie added successfully");
     }
 
-
-     // update movie
-    @PutMapping ("/update")
-    // @PatchMapping ( value = "/update", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    // update movie
+    @PutMapping("/update")
     public ResponseEntity<String> updateMovie(
-        @RequestParam ("id") Long id , 
-        @RequestParam("newMovieName") String movieName,
+            @RequestParam("id") Long id,
+            @RequestParam("newMovieName") String movieName,
             @ModelAttribute("newPoster") MultipartFile poster,
-             @RequestParam("newLanguage") String language , 
-            @RequestParam("newTime")  LocalDateTime time
-        ) throws IOException {
+            @RequestParam("newLanguage") String language,
+            @RequestParam("newTime") LocalDateTime time) throws IOException {
 
-               
-        movieService.updateMovie(id , movieName, poster,language , time);
+        movieService.updateMovie(id, movieName, poster, language, time);
         return ResponseEntity.ok("Movie added successfully");
     }
 
-
-
-    //delete movie
-    @DeleteMapping  ("/delete")
-    // ( value = "/add", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<String> deleteMovie(@RequestParam("movieId")  Long movieId ) throws IOException {
+    // delete movie
+    @DeleteMapping("/delete")
+    public ResponseEntity<String> deleteMovie(@RequestParam("movieId") Long movieId) throws IOException {
 
         String isDeleted = movieService.deleteMovie(movieId);
-        return ResponseEntity.ok( isDeleted);
+        return ResponseEntity.ok(isDeleted);
     }
 
-     //delete movie
-    @DeleteMapping  ("/deleteAll")
-    // ( value = "/add", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    // delete movie
+    @DeleteMapping("/deleteAll")
     public ResponseEntity<String> deleteAllMovie() throws IOException {
 
         String isDeleted = movieService.deleteAllMovie();
-        return ResponseEntity.ok( isDeleted);
+        return ResponseEntity.ok(isDeleted);
     }
 
+    // rating update
+    @PutMapping("/updateRating")
+    public ResponseEntity<Double> updateMovieRating(
+            @RequestParam("selectedStar") Long rating,
+            @RequestParam("id") long id) {
 
+        Double response = movieService.updateMovieRating(rating, id);
+        return ResponseEntity.ok(response);
+    }
 
-    ////first call this  then call posterthumbnail
     //// display movie info
     @GetMapping("/displayMovieInfo")
-    public ResponseEntity<DisplayMovieResponseDTO> displayMovieInfo( ) {
+    public ResponseEntity<DisplayMovieResponseDTO> displayMovieInfo() {
 
         DisplayMovieResponseDTO response = movieService.displayMovieInfo();
 
@@ -107,12 +105,13 @@ public class MovieController {
 
     // display posterThumbnailImage
     @GetMapping("/posterThumbnail")
-    public ResponseEntity<Resource> showMovieThumbnailImage(@RequestParam("thumbnailUrl") String thumbnailUrl) throws IOException {
+    public ResponseEntity<Resource> showMovieThumbnailImage(@RequestParam("thumbnailUrl") String thumbnailUrl)
+            throws IOException {
 
-        ///extract unique file name from url
+        /// extract unique file name from url
 
-        String uniqueThumbnailFileName= thumbnailUrl.substring(thumbnailUrl.lastIndexOf("/") + 1);
-        
+        String uniqueThumbnailFileName = thumbnailUrl.substring(thumbnailUrl.lastIndexOf("/") + 1);
+
         // get image from mimio
         ResponseBytes<GetObjectResponse> imageFile = s3StorageService.displayMoviePoster(uniqueThumbnailFileName);
         byte[] data = imageFile.asByteArray();

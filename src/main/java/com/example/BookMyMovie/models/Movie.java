@@ -17,16 +17,19 @@ public class Movie {
     private String posterThumbnailUrl;
     private String language;
     private LocalDateTime movieDataTime;
+    private Double rating;
 
-    public Movie(Long id, String language, LocalDateTime movieDataTime, String name, String posterThumbnailUrl) {
+    public Movie() {
+    }
+
+    public Movie(Long id, String language, LocalDateTime movieDataTime, String name, String posterThumbnailUrl,
+            Double rating) {
         this.id = id;
         this.language = language;
         this.movieDataTime = movieDataTime;
         this.name = name;
         this.posterThumbnailUrl = posterThumbnailUrl;
-    }
-
-    public Movie() {
+        this.rating = rating;
     }
 
     public Long getId() {
@@ -67,6 +70,14 @@ public class Movie {
 
     public void setMovieDataTime(LocalDateTime movieDataTime) {
         this.movieDataTime = movieDataTime;
+    }
+
+    public Double getRating() {
+        return rating;
+    }
+
+    public void setRating(Double rating) {
+        this.rating = rating;
     }
 
 }
