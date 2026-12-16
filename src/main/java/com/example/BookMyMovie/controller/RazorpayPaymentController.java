@@ -8,7 +8,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -19,23 +18,25 @@ import com.example.BookMyMovie.service.RazorpayPaymentService;
 import com.razorpay.RazorpayException;
 
 @RestController
-@RequestMapping("/api/payment")
+@RequestMapping("/api/payments")
 @CrossOrigin(origins = "*")
 public class RazorpayPaymentController {
 
     @Autowired
     public RazorpayPaymentService RazorpayPaymentService;
 
+    // post
     @PostMapping("/create-order")
-    public ResponseEntity<?> payment(@RequestParam Double amount, String currency, Long seatId)
-            throws RazorpayException, JSONException {
-        System.out.println("enter create onject controller ");
-        CreateOrderResponseDTO response = RazorpayPaymentService.createOrder(seatId, amount, currency);
+    public ResponseEntity<?> payment(@RequestParam("amount") Double amount,
+            @RequestParam("currency") String currency) throws RazorpayException, JSONException {
+        System.out.println("enter create object controller ");
+        CreateOrderResponseDTO response = RazorpayPaymentService.createOrder(amount, currency);
         return ResponseEntity.ok(response);
     }
 
+    // verification
     @PostMapping("/verify")
-    public ResponseEntity<?> verifyPayment(@RequestBody PaymentVerifyRequestDTO paymentVerifyRequestDTO)
+    public ResponseEntity<?> verifyPayment(@RequestParam PaymentVerifyRequestDTO paymentVerifyRequestDTO)
             throws JSONException, RazorpayException {
         try {
             Boolean isValid = RazorpayPaymentService.verifyPaymentSignature(paymentVerifyRequestDTO);

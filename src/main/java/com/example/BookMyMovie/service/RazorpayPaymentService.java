@@ -15,13 +15,13 @@ import com.razorpay.Utils;
 @Service
 public class RazorpayPaymentService {
 
-    @Value("${razorpay.api.key}")
+    @Value("${VITE_RAZORPAY_KEY_ID}")
     private String key;
 
-    @Value("${razorpay.api.secret}")
+    @Value("${VITE_RAZORPAY_KEY_SECRET}")
     private String secret;
 
-    public CreateOrderResponseDTO createOrder(Long seatId, Double amountTnRupees, String currency)
+    public CreateOrderResponseDTO createOrder(Double amountTnRupees, String currency)
             throws RazorpayException, JSONException {
 
         RazorpayClient razorpayClient = new RazorpayClient(key, secret);
@@ -29,7 +29,7 @@ public class RazorpayPaymentService {
         JSONObject orderRequest = new JSONObject();
         orderRequest.put("amount", amountTnRupees);
         orderRequest.put("currency", currency != null ? currency : "INR");
-        orderRequest.put("receipt", seatId);
+        orderRequest.put("receipt", "rcpt_" + System.currentTimeMillis());
 
         Order order = razorpayClient.orders.create(orderRequest);
 
@@ -46,7 +46,6 @@ public class RazorpayPaymentService {
     public Boolean verifyPaymentSignature(PaymentVerifyRequestDTO paymentVerifyRequestDTO)
             throws JSONException, RazorpayException {
         JSONObject options = new JSONObject();
-        options.put("razorpay_order_id", paymentVerifyRequestDTO.getRazorpayOrderId());
         options.put("razorpay_order_id", paymentVerifyRequestDTO.getRazorpayOrderId());
         options.put("razorpay_payment_id", paymentVerifyRequestDTO.getRazorpayPaymentId());
         options.put("razorpay_signature", paymentVerifyRequestDTO.getRazorpaySignature());
