@@ -6,6 +6,7 @@ import org.json.JSONException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -19,6 +20,7 @@ import com.razorpay.RazorpayException;
 
 @RestController
 @RequestMapping("/api/payment")
+@CrossOrigin(origins = "*")
 public class RazorpayPaymentController {
 
     @Autowired
@@ -27,7 +29,7 @@ public class RazorpayPaymentController {
     @PostMapping("/create-order")
     public ResponseEntity<?> payment(@RequestParam Double amount, String currency, Long seatId)
             throws RazorpayException, JSONException {
-
+        System.out.println("enter create onject controller ");
         CreateOrderResponseDTO response = RazorpayPaymentService.createOrder(seatId, amount, currency);
         return ResponseEntity.ok(response);
     }
