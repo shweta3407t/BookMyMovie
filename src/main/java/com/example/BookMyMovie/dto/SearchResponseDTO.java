@@ -8,17 +8,19 @@ public class SearchResponseDTO {
     private String posterThumbnailUrl;
     private String language;
     private LocalDateTime movieDataTime;
+    private double rating;
 
     public SearchResponseDTO() {
     }
 
-    public SearchResponseDTO(Long id, String name, String posterThumbnailUrl, String language,
-            LocalDateTime movieDataTime) {
+    public SearchResponseDTO(Long id, String language, LocalDateTime movieDataTime, String name,
+            String posterThumbnailUrl, double rating) {
         this.id = id;
-        this.name = name;
-        this.posterThumbnailUrl = posterThumbnailUrl;
         this.language = language;
         this.movieDataTime = movieDataTime;
+        this.name = name;
+        this.posterThumbnailUrl = posterThumbnailUrl;
+        this.rating = rating;
     }
 
     public Long getId() {
@@ -59,6 +61,14 @@ public class SearchResponseDTO {
 
     public void setMovieDataTime(LocalDateTime movieDataTime) {
         this.movieDataTime = movieDataTime;
+    }
+
+    public double getRating() {
+        return rating;
+    }
+
+    public void setRating(double rating) {
+        this.rating = rating;
     }
 
 }

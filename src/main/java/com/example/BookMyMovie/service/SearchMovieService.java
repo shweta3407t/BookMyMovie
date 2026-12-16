@@ -32,10 +32,11 @@ public class SearchMovieService {
                 List<SearchResponseDTO> movies = page.getContent()
                                 .stream()
                                 .map(movie -> new SearchResponseDTO(movie.getId(),
+                                                movie.getLanguage(),
+                                                movie.getMovieDataTime(),
                                                 movie.getName(),
                                                 movie.getPosterThumbnailUrl(),
-                                                movie.getLanguage(),
-                                                movie.getMovieDataTime()))
+                                                movie.getRating()))
                                 .collect(Collectors.toList());
 
                 // responde
@@ -62,10 +63,11 @@ public class SearchMovieService {
                 List<SearchResponseDTO> movies = page.getContent()
                                 .stream()
                                 .map(movie -> new SearchResponseDTO(movie.getId(),
+                                                movie.getLanguage(),
+                                                movie.getMovieDataTime(),
                                                 movie.getName(),
                                                 movie.getPosterThumbnailUrl(),
-                                                movie.getLanguage(),
-                                                movie.getMovieDataTime()))
+                                                movie.getRating()))
                                 .collect(Collectors.toList());
 
                 // responde

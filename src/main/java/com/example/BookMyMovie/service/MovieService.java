@@ -90,7 +90,8 @@ public class MovieService {
         Double oldRating = movie.getRating() != null ? movie.getRating() : 0.0;
 
         Double newRating = ((oldRating) + rating) / (count);
-        movie.setRating(newRating);
+        double roundedRating = Math.round(newRating * 100.0) / 100.0;
+        movie.setRating(roundedRating);
         count += 1;
         return newRating;
     }

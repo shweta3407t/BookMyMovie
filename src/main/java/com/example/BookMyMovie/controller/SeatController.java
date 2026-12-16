@@ -29,14 +29,6 @@ public class SeatController {
         return ResponseEntity.ok(response);
     }
 
-    // @PostMapping("/store")
-    // public ResponseEntity<String> storeSeat() {
-
-    // seatService.storeSeat();
-
-    // return ResponseEntity.ok("store seat success fully");
-    // }
-
     // book seat
     @PutMapping("/booking")
     public ResponseEntity<String> bookSeat(@RequestParam("id") Long id) {

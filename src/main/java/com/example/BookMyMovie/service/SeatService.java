@@ -17,7 +17,6 @@ public class SeatService {
     public SeatRepository seatRepository;
 
     // display seats and store in database
-    @Transactional
     public void storeSeat(Long movieId) {
 
         int rows = 12;
